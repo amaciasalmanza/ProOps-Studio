@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProOps Studio — Project Operations for Regulated Industries</title>
+<meta name="description" content="Fractional project operations for pharma, biotech and compliance-heavy companies. Structure, traceability and delivery — without hiring a full ops team.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0C2430;
+    --ink-2:#123A47;
+    --paper:#F4F6F5;
+    --card:#FFFFFF;
+    --signal:#E9A13B;
+    --signal-dark:#B87A1B;
+    --line:#D5DCDA;
+    --line-dark:#2A4B58;
+    --muted:#55707A;
+    --muted-light:#9FB6BC;
+    --display:'Archivo',sans-serif;
+    --body:'IBM Plex Sans',sans-serif;
+    --mono:'IBM Plex Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+  body{
+    font-family:var(--body);
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    font-size:17px;
+  }
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:2px}
+
+  /* ---------- Controlled-document top bar ---------- */
+  .doc-bar{
+    background:var(--ink);
+    color:var(--muted-light);
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.06em;
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    padding:7px 24px;
+    border-bottom:1px solid var(--line-dark);
+  }
+  .doc-bar .status{color:var(--signal)}
+  @media(max-width:640px){.doc-bar span:nth-child(2){display:none}}
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(244,246,245,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 24px;
+  }
+  .wordmark{
+    font-family:var(--display);font-weight:800;font-size:20px;
+    letter-spacing:-.02em;text-decoration:none;
+  }
+  .wordmark .dot{color:var(--signal)}
+  .nav-right{display:flex;align-items:center;gap:14px}
+  .lang-toggle{
+    display:flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden;
+    font-family:var(--mono);font-size:12px;
+  }
+  .lang-toggle button{
+    background:transparent;border:none;padding:6px 10px;cursor:pointer;
+    font-family:var(--mono);font-size:12px;letter-spacing:.05em;color:var(--ink);
+  }
+  .lang-toggle button.active{background:var(--ink);color:var(--paper)}
+  .btn{
+    display:inline-block;text-decoration:none;font-weight:600;
+    border-radius:4px;transition:transform .15s ease,box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn-primary{
+    background:var(--signal);color:var(--ink);
+    padding:11px 22px;box-shadow:0 2px 0 var(--signal-dark);
+  }
+  .btn-ghost{
+    border:1.5px solid var(--ink);color:var(--ink);padding:10px 20px;
+  }
+  .nav-cta{padding:8px 16px;font-size:14px}
+  @media(max-width:640px){.nav-cta{display:none}}
+
+  /* ---------- Layout helpers ---------- */
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  section{padding:88px 0}
+  @media(max-width:640px){section{padding:60px 0}}
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:.14em;
+    color:var(--signal-dark);text-transform:uppercase;
+    display:flex;align-items:center;gap:10px;margin-bottom:18px;
+  }
+  .eyebrow::after{content:"";height:1px;flex:0 0 48px;background:var(--signal)}
+  h2{
+    font-family:var(--display);font-weight:800;font-size:clamp(26px,4vw,38px);
+    letter-spacing:-.02em;line-height:1.15;max-width:620px;margin-bottom:16px;
+  }
+  .lede{color:var(--muted);max-width:600px;margin-bottom:44px}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:96px 0 100px;border-bottom:1px solid var(--line)}
+  .hero h1{
+    font-family:var(--display);font-weight:800;
+    font-size:clamp(34px,6vw,60px);
+    letter-spacing:-.03em;line-height:1.06;max-width:780px;
+    margin-bottom:24px;
+  }
+  .hero h1 em{font-style:normal;color:var(--signal-dark)}
+  .hero p{color:var(--muted);font-size:19px;max-width:640px;margin-bottom:36px}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
+  .hero-chips{display:flex;gap:10px;flex-wrap:wrap}
+  .chip{
+    font-family:var(--mono);font-size:12px;letter-spacing:.03em;
+    border:1px solid var(--line);background:var(--card);
+    border-radius:99px;padding:6px 14px;color:var(--muted);
+  }
+  @media(prefers-reduced-motion:no-preference){
+    .hero h1,.hero p,.hero-ctas,.hero-chips{animation:rise .6s ease both}
+    .hero p{animation-delay:.08s}.hero-ctas{animation-delay:.16s}.hero-chips{animation-delay:.24s}
+    @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  }
+
+  /* ---------- Pain / solution ---------- */
+  .pain{background:var(--ink);color:var(--paper)}
+  .pain .eyebrow{color:var(--signal)}
+  .pain .eyebrow::after{background:var(--signal)}
+  .pain .lede{color:var(--muted-light)}
+  .pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-dark);border:1px solid var(--line-dark)}
+  .pain-cell{background:var(--ink-2);padding:28px 24px}
+  .pain-cell h3{font-family:var(--display);font-weight:700;font-size:18px;margin-bottom:10px}
+  .pain-cell p{color:var(--muted-light);font-size:15px}
+  .pain-solution{
+    margin-top:36px;border-left:3px solid var(--signal);
+    padding:6px 0 6px 22px;font-size:19px;max-width:680px;
+  }
+  @media(max-width:820px){.pain-grid{grid-template-columns:1fr}}
+
+  /* ---------- Services ---------- */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .svc-card{
+    background:var(--card);border:1px solid var(--line);border-radius:6px;
+    padding:30px 26px;display:flex;flex-direction:column;
+    transition:transform .15s ease,box-shadow .15s ease;
+  }
+  .svc-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(12,36,48,.08)}
+  .svc-code{
+    font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+    color:var(--signal-dark);margin-bottom:16px;
+  }
+  .svc-card h3{font-family:var(--display);font-weight:700;font-size:20px;margin-bottom:6px}
+  .svc-tag{font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:14px}
+  .svc-card p{color:var(--muted);font-size:15px;flex:1}
+  .svc-card ul{list-style:none;margin:16px 0 20px;flex:1}
+  .svc-card li{
+    font-size:14.5px;color:var(--muted);padding-left:20px;position:relative;margin-bottom:8px;
+  }
+  .svc-card li::before{content:"▸";position:absolute;left:0;color:var(--signal-dark)}
+  .svc-link{font-weight:600;font-size:15px;text-decoration:none;color:var(--ink-2)}
+  .svc-link:hover{color:var(--signal-dark)}
+  @media(max-width:820px){.svc-grid{grid-template-columns:1fr}}
+
+  /* ---------- About ---------- */
+  .about{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+  .about p{color:var(--muted);margin-bottom:16px}
+  .cred-list{list-style:none;border-top:1px solid var(--line)}
+  .cred-list li{
+    display:flex;gap:16px;align-items:baseline;
+    padding:14px 0;border-bottom:1px solid var(--line);font-size:15.5px;
+  }
+  .cred-list .num{
+    font-family:var(--display);font-weight:800;font-size:22px;
+    color:var(--signal-dark);min-width:74px;letter-spacing:-.02em;
+  }
+  .tools{margin-top:22px;display:flex;gap:8px;flex-wrap:wrap}
+  @media(max-width:820px){.about-grid{grid-template-columns:1fr;gap:32px}}
+
+  /* ---------- Process ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:step}
+  .step{
+    background:var(--card);border:1px solid var(--line);border-radius:6px;padding:28px 24px;
+    counter-increment:step;position:relative;
+  }
+  .step::before{
+    content:"0" counter(step);
+    font-family:var(--mono);font-size:12px;letter-spacing:.12em;
+    color:var(--signal-dark);display:block;margin-bottom:14px;
+  }
+  .step h3{font-family:var(--display);font-weight:700;font-size:18px;margin-bottom:8px}
+  .step p{color:var(--muted);font-size:15px}
+  .step .dur{font-family:var(--mono);font-size:12px;color:var(--muted);display:block;margin-top:14px}
+  @media(max-width:820px){.steps{grid-template-columns:1fr}}
+
+  /* ---------- Final CTA ---------- */
+  .final{background:var(--ink);color:var(--paper);text-align:center}
+  .final h2{margin:0 auto 14px;max-width:680px}
+  .final p{color:var(--muted-light);max-width:560px;margin:0 auto 34px}
+  .final .btn-ghost{border-color:var(--paper);color:var(--paper)}
+  .final-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .final .stamp{
+    display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.18em;
+    color:var(--signal);border:1.5px solid var(--signal);border-radius:3px;
+    padding:5px 12px;margin-bottom:26px;transform:rotate(-2deg);
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--ink);color:var(--muted-light);
+    border-top:1px solid var(--line-dark);
+    font-family:var(--mono);font-size:12px;
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    padding:22px 24px;
+  }
+  footer a{color:var(--muted-light);text-decoration:none}
+  footer a:hover{color:var(--signal)}
+</style>
+</head>
+<body>
+
+<!-- Controlled-document bar: the ops in-joke. Edit or remove freely. -->
+<div class="doc-bar">
+  <span>DOC ID: PROOPS-LP-001</span>
+  <span data-i18n="doc.mid">CONTROLLED DOCUMENT · REV 1.0</span>
+  <span class="status" data-i18n="doc.status">STATUS: ACTIVE</span>
+</div>
+
+<nav>
+  <a class="wordmark" href="#top">ProOps<span class="dot">.</span>Studio</a>
+  <div class="nav-right">
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button id="btn-en" class="active" onclick="setLang('en')">EN</button>
+      <button id="btn-es" onclick="setLang('es')">ES</button>
+    </div>
+    <!-- ⚠️ Replace # with your Calendly link -->
+    <a class="btn btn-primary nav-cta" href="#contact" data-i18n="nav.cta">Book a call</a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1 data-i18n-html="hero.h1">Project Operations for regulated industries — <em>without hiring a full ops team.</em></h1>
+    <p data-i18n="hero.sub">ProOps Studio gives pharma, biotech and compliance-heavy companies senior project operations on demand: structure, traceability and delivery, run by someone who has coordinated 100+ simultaneous projects.</p>
+    <div class="hero-ctas">
+      <!-- ⚠️ Replace # with your Calendly link -->
+      <a class="btn btn-primary" href="#contact" data-i18n="hero.cta1">Book a discovery call</a>
+      <a class="btn btn-ghost" href="#services" data-i18n="hero.cta2">See services</a>
+    </div>
+    <div class="hero-chips">
+      <span class="chip" data-i18n="chip.1">Pharma · Biotech · Regulated ops</span>
+      <span class="chip" data-i18n="chip.2">Bilingual EN/ES · US & LATAM</span>
+      <span class="chip" data-i18n="chip.3">Remote-first, timezone friendly</span>
+    </div>
+  </div>
+</header>
+
+<!-- ================= PAIN / SOLUTION ================= -->
+<section class="pain">
+  <div class="wrap">
+    <div class="eyebrow"><span data-i18n="pain.eyebrow">The problem</span></div>
+    <h2 data-i18n="pain.h2">Regulated work punishes improvised operations.</h2>
+    <p class="lede" data-i18n="pain.lede">If any of these sound familiar, your delivery is running on luck — and audits don't accept luck.</p>
+    <div class="pain-grid">
+      <div class="pain-cell">
+        <h3 data-i18n="pain.1.h">Processes live in people's heads</h3>
+        <p data-i18n="pain.1.p">When the one person who knows the workflow leaves or goes on PTO, delivery stalls. Nothing is documented, nothing is repeatable.</p>
+      </div>
+      <div class="pain-cell">
+        <h3 data-i18n="pain.2.h">Compliance eats delivery time</h3>
+        <p data-i18n="pain.2.p">SOPs, audit trails and documentation pull your best people away from the work that actually moves the project forward.</p>
+      </div>
+      <div class="pain-cell">
+        <h3 data-i18n="pain.3.h">PMs are drowning in admin</h3>
+        <p data-i18n="pain.3.p">Status decks, trackers, follow-ups and vendor chasing — instead of decisions, risk management and stakeholder alignment.</p>
+      </div>
+    </div>
+    <p class="pain-solution" data-i18n="pain.solution">ProOps Studio installs the operating system your projects are missing: documented processes, live dashboards, and a senior operator running them — at a fraction of a full-time hire.</p>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services">
+  <div class="wrap">
+    <div class="eyebrow"><span data-i18n="svc.eyebrow">Services</span></div>
+    <h2 data-i18n="svc.h2">Three ways to work together.</h2>
+    <p class="lede" data-i18n="svc.lede">From ongoing operations to a one-time reset — or start small with a playbook.</p>
+    <div class="svc-grid">
+
+      <div class="svc-card">
+        <div class="svc-code">SOP-01</div>
+        <h3 data-i18n="svc.1.h">Fractional Project Operations</h3>
+        <div class="svc-tag" data-i18n="svc.1.tag">Monthly retainer</div>
+        <ul>
+          <li data-i18n="svc.1.li1">Governance, reporting and stakeholder cadence</li>
+          <li data-i18n="svc.1.li2">Vendor, site and cross-team coordination</li>
+          <li data-i18n="svc.1.li3">Risk tracking and escalation management</li>
+          <li data-i18n="svc.1.li4">Live dashboards your leadership actually reads</li>
+        </ul>
+        <a class="svc-link" href="#contact" data-i18n="svc.1.cta">Discuss a retainer →</a>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-code">SOP-02</div>
+        <h3 data-i18n="svc.2.h">Ops Audit &amp; Setup</h3>
+        <div class="svc-tag" data-i18n="svc.2.tag">One-time project · 2–4 weeks</div>
+        <ul>
+          <li data-i18n="svc.2.li1">Diagnosis of your current delivery process</li>
+          <li data-i18n="svc.2.li2">SOPs, trackers and templates — documented</li>
+          <li data-i18n="svc.2.li3">Tool stack setup: Jira, Salesforce, Power BI</li>
+          <li data-i18n="svc.2.li4">Handover plan so your team runs it without me</li>
+        </ul>
+        <a class="svc-link" href="#contact" data-i18n="svc.2.cta">Request an audit →</a>
+      </div>
+
+      <div class="svc-card">
+        <div class="svc-code">SOP-03</div>
+        <h3 data-i18n="svc.3.h">Playbooks &amp; Templates</h3>
+        <div class="svc-tag" data-i18n="svc.3.tag">Digital products · Instant download</div>
+        <ul>
+          <li data-i18n="svc.3.li1">Field-tested project management playbook</li>
+          <li data-i18n="svc.3.li2">Trackers and templates for regulated teams</li>
+          <li data-i18n="svc.3.li3">Start improving your ops today, on your own</li>
+        </ul>
+        <!-- ⚠️ Replace # with your Gumroad link -->
+        <a class="svc-link" href="#" data-i18n="svc.3.cta">Browse on Gumroad →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div>
+        <div class="eyebrow"><span data-i18n="about.eyebrow">Who runs this</span></div>
+        <!-- ⚠️ Add your full name / surname if you want -->
+        <h2 data-i18n="about.h2">Hi, I'm Antonio.</h2>
+        <p data-i18n="about.p1">I've spent my career inside the machinery of regulated delivery: clinical trials at a top global CRO, AI &amp; automation operations at UiPath, and enterprise client management before that. I've seen what breaks projects — and what keeps them auditable, predictable and moving.</p>
+        <p data-i18n="about.p2">ProOps Studio is that experience, packaged for companies that need senior project operations but not a full-time hire.</p>
+        <div class="tools">
+          <span class="chip">Jira</span><span class="chip">Salesforce</span><span class="chip">Power BI</span>
+          <span class="chip">UiPath</span><span class="chip">Veeva</span><span class="chip">Medidata</span>
+          <span class="chip">ServiceNow</span>
+        </div>
+      </div>
+      <ul class="cred-list">
+        <li><span class="num">100+</span><span data-i18n="cred.1">simultaneous projects coordinated in AI &amp; automation operations at UiPath</span></li>
+        <li><span class="num">8</span><span data-i18n="cred.2">active clinical protocols supported across ~50 sites at a global pharma CRO</span></li>
+        <li><span class="num">2×</span><span data-i18n="cred.3">Master's degrees (Project Management &amp; Big Data) plus an Executive MBA</span></li>
+        <li><span class="num">EN/ES</span><span data-i18n="cred.4">fully bilingual — I work natively with US and LATAM teams</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow"><span data-i18n="how.eyebrow">How it works</span></div>
+    <h2 data-i18n="how.h2">From first call to running ops, in three steps.</h2>
+    <div class="steps">
+      <div class="step">
+        <h3 data-i18n="how.1.h">Discovery call</h3>
+        <p data-i18n="how.1.p">30 minutes to understand your projects, pain points and compliance context. No pitch, no pressure.</p>
+        <span class="dur" data-i18n="how.1.d">30 min · Free</span>
+      </div>
+      <div class="step">
+        <h3 data-i18n="how.2.h">Ops diagnosis</h3>
+        <p data-i18n="how.2.p">I map how your delivery actually works today and hand you a written findings report with a concrete plan.</p>
+        <span class="dur" data-i18n="how.2.d">~1 week</span>
+      </div>
+      <div class="step">
+        <h3 data-i18n="how.3.h">Operate</h3>
+        <p data-i18n="how.3.p">We execute — as an ongoing retainer or a fixed-scope setup project. You get structure, visibility and delivery.</p>
+        <span class="dur" data-i18n="how.3.d">Retainer or project</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section class="final" id="contact">
+  <div class="wrap">
+    <span class="stamp" data-i18n="final.stamp">SLOT AVAILABLE — Q3 2026</span>
+    <h2 data-i18n="final.h2">Let's put your operations on rails.</h2>
+    <p data-i18n="final.p">One 30-minute call. You'll leave with at least one fix you can apply this week — whether we work together or not.</p>
+    <div class="final-ctas">
+      <!-- ⚠️ Replace # with your Calendly link -->
+      <a class="btn btn-primary" href="#" data-i18n="final.cta1">Book a discovery call</a>
+      <!-- ⚠️ Replace # with your LinkedIn profile URL -->
+      <a class="btn btn-ghost" href="#" data-i18n="final.cta2">Message me on LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 ProOps Studio</span>
+  <span data-i18n="foot.mid">Project Operations · Regulated Industries</span>
+  <!-- ⚠️ Replace with your email -->
+  <a href="mailto:hello@proops.studio">hello@proops.studio</a>
+</footer>
+
+<script>
+const i18n = {
+  en: {
+    "doc.mid":"CONTROLLED DOCUMENT · REV 1.0",
+    "doc.status":"STATUS: ACTIVE",
+    "nav.cta":"Book a call",
+    "hero.h1":"Project Operations for regulated industries — <em>without hiring a full ops team.</em>",
+    "hero.sub":"ProOps Studio gives pharma, biotech and compliance-heavy companies senior project operations on demand: structure, traceability and delivery, run by someone who has coordinated 100+ simultaneous projects.",
+    "hero.cta1":"Book a discovery call",
+    "hero.cta2":"See services",
+    "chip.1":"Pharma · Biotech · Regulated ops",
+    "chip.2":"Bilingual EN/ES · US & LATAM",
+    "chip.3":"Remote-first, timezone friendly",
+    "pain.eyebrow":"The problem",
+    "pain.h2":"Regulated work punishes improvised operations.",
+    "pain.lede":"If any of these sound familiar, your delivery is running on luck — and audits don't accept luck.",
+    "pain.1.h":"Processes live in people's heads",
+    "pain.1.p":"When the one person who knows the workflow leaves or goes on PTO, delivery stalls. Nothing is documented, nothing is repeatable.",
+    "pain.2.h":"Compliance eats delivery time",
+    "pain.2.p":"SOPs, audit trails and documentation pull your best people away from the work that actually moves the project forward.",
+    "pain.3.h":"PMs are drowning in admin",
+    "pain.3.p":"Status decks, trackers, follow-ups and vendor chasing — instead of decisions, risk management and stakeholder alignment.",
+    "pain.solution":"ProOps Studio installs the operating system your projects are missing: documented processes, live dashboards, and a senior operator running them — at a fraction of a full-time hire.",
+    "svc.eyebrow":"Services",
+    "svc.h2":"Three ways to work together.",
+    "svc.lede":"From ongoing operations to a one-time reset — or start small with a playbook.",
+    "svc.1.h":"Fractional Project Operations",
+    "svc.1.tag":"Monthly retainer",
+    "svc.1.li1":"Governance, reporting and stakeholder cadence",
+    "svc.1.li2":"Vendor, site and cross-team coordination",
+    "svc.1.li3":"Risk tracking and escalation management",
+    "svc.1.li4":"Live dashboards your leadership actually reads",
+    "svc.1.cta":"Discuss a retainer →",
+    "svc.2.h":"Ops Audit & Setup",
+    "svc.2.tag":"One-time project · 2–4 weeks",
+    "svc.2.li1":"Diagnosis of your current delivery process",
+    "svc.2.li2":"SOPs, trackers and templates — documented",
+    "svc.2.li3":"Tool stack setup: Jira, Salesforce, Power BI",
+    "svc.2.li4":"Handover plan so your team runs it without me",
+    "svc.2.cta":"Request an audit →",
+    "svc.3.h":"Playbooks & Templates",
+    "svc.3.tag":"Digital products · Instant download",
+    "svc.3.li1":"Field-tested project management playbook",
+    "svc.3.li2":"Trackers and templates for regulated teams",
+    "svc.3.li3":"Start improving your ops today, on your own",
+    "svc.3.cta":"Browse on Gumroad →",
+    "about.eyebrow":"Who runs this",
+    "about.h2":"Hi, I'm Antonio.",
+    "about.p1":"I've spent my career inside the machinery of regulated delivery: clinical trials at a top global CRO, AI & automation operations at UiPath, and enterprise client management before that. I've seen what breaks projects — and what keeps them auditable, predictable and moving.",
+    "about.p2":"ProOps Studio is that experience, packaged for companies that need senior project operations but not a full-time hire.",
+    "cred.1":"simultaneous projects coordinated in AI & automation operations at UiPath",
+    "cred.2":"active clinical protocols supported across ~50 sites at a global pharma CRO",
+    "cred.3":"Master's degrees (Project Management & Big Data) plus an Executive MBA",
+    "cred.4":"fully bilingual — I work natively with US and LATAM teams",
+    "how.eyebrow":"How it works",
+    "how.h2":"From first call to running ops, in three steps.",
+    "how.1.h":"Discovery call",
+    "how.1.p":"30 minutes to understand your projects, pain points and compliance context. No pitch, no pressure.",
+    "how.1.d":"30 min · Free",
+    "how.2.h":"Ops diagnosis",
+    "how.2.p":"I map how your delivery actually works today and hand you a written findings report with a concrete plan.",
+    "how.2.d":"~1 week",
+    "how.3.h":"Operate",
+    "how.3.p":"We execute — as an ongoing retainer or a fixed-scope setup project. You get structure, visibility and delivery.",
+    "how.3.d":"Retainer or project",
+    "final.stamp":"SLOT AVAILABLE — Q3 2026",
+    "final.h2":"Let's put your operations on rails.",
+    "final.p":"One 30-minute call. You'll leave with at least one fix you can apply this week — whether we work together or not.",
+    "final.cta1":"Book a discovery call",
+    "final.cta2":"Message me on LinkedIn",
+    "foot.mid":"Project Operations · Regulated Industries",
+    "title":"ProOps Studio — Project Operations for Regulated Industries"
+  },
+  es: {
+    "doc.mid":"DOCUMENTO CONTROLADO · REV 1.0",
+    "doc.status":"ESTADO: ACTIVO",
+    "nav.cta":"Agendar llamada",
+    "hero.h1":"Project Operations para industrias reguladas — <em>sin contratar un equipo completo.</em>",
+    "hero.sub":"ProOps Studio da a empresas de pharma, biotech y sectores regulados operaciones de proyecto senior bajo demanda: estructura, trazabilidad y entrega, a cargo de alguien que ha coordinado más de 100 proyectos simultáneos.",
+    "hero.cta1":"Agendar llamada de descubrimiento",
+    "hero.cta2":"Ver servicios",
+    "chip.1":"Pharma · Biotech · Sectores regulados",
+    "chip.2":"Bilingüe EN/ES · US y LATAM",
+    "chip.3":"100% remoto, zonas horarias compatibles",
+    "pain.eyebrow":"El problema",
+    "pain.h2":"El trabajo regulado castiga la operación improvisada.",
+    "pain.lede":"Si algo de esto te suena, tu entrega depende de la suerte — y las auditorías no aceptan suerte.",
+    "pain.1.h":"Los procesos viven en la cabeza de la gente",
+    "pain.1.p":"Cuando la única persona que conoce el flujo se va o toma vacaciones, la entrega se frena. Nada está documentado, nada es repetible.",
+    "pain.2.h":"El compliance se come el tiempo de entrega",
+    "pain.2.p":"SOPs, audit trails y documentación alejan a tu mejor gente del trabajo que realmente hace avanzar el proyecto.",
+    "pain.3.h":"Los PMs se ahogan en administración",
+    "pain.3.p":"Presentaciones de estatus, trackers, seguimientos y persecución de proveedores — en lugar de decisiones, gestión de riesgos y alineación de stakeholders.",
+    "pain.solution":"ProOps Studio instala el sistema operativo que le falta a tus proyectos: procesos documentados, dashboards en vivo y un operador senior a cargo — por una fracción de una contratación de tiempo completo.",
+    "svc.eyebrow":"Servicios",
+    "svc.h2":"Tres formas de trabajar juntos.",
+    "svc.lede":"Desde operación continua hasta un reinicio puntual — o empieza en pequeño con un playbook.",
+    "svc.1.h":"Project Operations Fraccional",
+    "svc.1.tag":"Retainer mensual",
+    "svc.1.li1":"Gobernanza, reporting y cadencia con stakeholders",
+    "svc.1.li2":"Coordinación de proveedores, sitios y equipos",
+    "svc.1.li3":"Seguimiento de riesgos y gestión de escalaciones",
+    "svc.1.li4":"Dashboards en vivo que tu liderazgo sí lee",
+    "svc.1.cta":"Hablar de un retainer →",
+    "svc.2.h":"Auditoría y Setup de Operaciones",
+    "svc.2.tag":"Proyecto único · 2–4 semanas",
+    "svc.2.li1":"Diagnóstico de tu proceso de entrega actual",
+    "svc.2.li2":"SOPs, trackers y plantillas — documentados",
+    "svc.2.li3":"Setup de herramientas: Jira, Salesforce, Power BI",
+    "svc.2.li4":"Plan de handover para que tu equipo lo opere sin mí",
+    "svc.2.cta":"Solicitar una auditoría →",
+    "svc.3.h":"Playbooks y Plantillas",
+    "svc.3.tag":"Productos digitales · Descarga inmediata",
+    "svc.3.li1":"Playbook de project management probado en campo",
+    "svc.3.li2":"Trackers y plantillas para equipos regulados",
+    "svc.3.li3":"Empieza a mejorar tu operación hoy, por tu cuenta",
+    "svc.3.cta":"Ver en Gumroad →",
+    "about.eyebrow":"Quién está detrás",
+    "about.h2":"Hola, soy Antonio.",
+    "about.p1":"He pasado mi carrera dentro de la maquinaria de la entrega regulada: ensayos clínicos en un CRO global líder, operaciones de IA y automatización en UiPath, y gestión de clientes enterprise antes de eso. He visto qué rompe los proyectos — y qué los mantiene auditables, predecibles y en movimiento.",
+    "about.p2":"ProOps Studio es esa experiencia, empaquetada para empresas que necesitan operaciones de proyecto senior, pero no una contratación de tiempo completo.",
+    "cred.1":"proyectos simultáneos coordinados en operaciones de IA y automatización en UiPath",
+    "cred.2":"protocolos clínicos activos apoyados en ~50 sitios en un CRO farmacéutico global",
+    "cred.3":"maestrías (Project Management y Big Data) más un Executive MBA",
+    "cred.4":"totalmente bilingüe — trabajo de forma nativa con equipos de US y LATAM",
+    "how.eyebrow":"Cómo funciona",
+    "how.h2":"De la primera llamada a operar, en tres pasos.",
+    "how.1.h":"Llamada de descubrimiento",
+    "how.1.p":"30 minutos para entender tus proyectos, dolores y contexto de compliance. Sin pitch, sin presión.",
+    "how.1.d":"30 min · Gratis",
+    "how.2.h":"Diagnóstico de operaciones",
+    "how.2.p":"Mapeo cómo funciona realmente tu entrega hoy y te entrego un reporte escrito de hallazgos con un plan concreto.",
+    "how.2.d":"~1 semana",
+    "how.3.h":"Operar",
+    "how.3.p":"Ejecutamos — como retainer continuo o proyecto de alcance fijo. Obtienes estructura, visibilidad y entrega.",
+    "how.3.d":"Retainer o proyecto",
+    "final.stamp":"CUPO DISPONIBLE — Q3 2026",
+    "final.h2":"Pongamos tu operación sobre rieles.",
+    "final.p":"Una llamada de 30 minutos. Te llevarás al menos una mejora aplicable esta semana — trabajemos juntos o no.",
+    "final.cta1":"Agendar llamada de descubrimiento",
+    "final.cta2":"Escríbeme en LinkedIn",
+    "foot.mid":"Project Operations · Industrias Reguladas",
+    "title":"ProOps Studio — Project Operations para Industrias Reguladas"
+  }
+};
+
+function setLang(lang){
+  const dict = i18n[lang];
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const key = el.getAttribute('data-i18n');
+    if(dict[key]) el.textContent = dict[key];
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{
+    const key = el.getAttribute('data-i18n-html');
+    if(dict[key]) el.innerHTML = dict[key];
+  });
+  document.documentElement.lang = lang;
+  document.title = dict["title"];
+  document.getElementById('btn-en').classList.toggle('active', lang==='en');
+  document.getElementById('btn-es').classList.toggle('active', lang==='es');
+}
+</script>
+</body>
+</html>
